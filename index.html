@@ -52,6 +52,33 @@ h1 span{color:var(--red)}
 .st{font-size:12px;font-weight:600;opacity:.75}
 #sheet .st{margin:-4px 0 6px}
 #intro .st{margin:8px 0 0}
+#vs{max-width:420px;height:100%;margin:0 auto;padding:8px 10px 10px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+#vs[hidden],#vs [hidden]{display:none}
+#vs header{display:flex;justify-content:space-between;align-items:center;flex:none}
+#vs .r2{display:flex;gap:6px}
+#vs input,#vs select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--cell);background:var(--key);color:var(--fg);width:100%}
+#vLobby,#vSetup{display:flex;flex-direction:column;gap:8px}
+#vStatus{font-size:13px;font-weight:700;text-align:center;min-height:18px}
+#vPlay{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+#vTurn{flex:none;text-align:center;font-size:14px;font-weight:700;min-height:20px}
+.vcols{flex:1;min-height:150px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vcol{min-width:0;display:flex;flex-direction:column;border:1px solid var(--cell);border-radius:10px;overflow:hidden}
+.vhead{flex:none;padding:5px 3px;text-align:center;background:var(--key);font-size:11px;font-weight:700}
+.vhead .tr{display:flex;gap:2px;justify-content:center;margin-top:3px}
+.vhead .t{width:26px;height:26px;border:2px solid var(--cell);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;background:var(--bg)}
+.t.ok{background:var(--ok);border-color:var(--ok);color:var(--on)}
+.t.mid{background:var(--mid);border-color:var(--mid);color:var(--on)}
+.t.hid{opacity:.5}
+.sub2{font-size:11px;font-weight:600;opacity:.8;margin-top:2px;min-height:14px}
+.vlist{flex:1;overflow-y:auto;padding:4px;display:flex;flex-direction:column;gap:3px}
+.vr{display:flex;gap:2px;justify-content:center}
+.vr .c{flex:0 0 28px;width:28px;height:28px;aspect-ratio:auto;font-size:13px}
+#vInput{flex:none;display:flex;gap:4px;justify-content:center}
+#vInput .c{flex:0 0 36px;width:36px;height:36px;aspect-ratio:auto}
+#vkb{flex:none;display:flex;flex-direction:column;gap:6px}
+#vkb .blk{flex:none;max-height:none;height:clamp(110px,17vh,150px)}
+#vOver{flex:none;text-align:center;padding:10px;border-radius:12px;background:var(--key)}
+#vOver p{margin:0 0 4px;font-size:16px;font-weight:700;line-height:1.5}
 #dlg{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}
 #dlg[hidden]{display:none}
 #dlg .box{background:var(--bg);border-radius:16px;padding:20px;width:min(320px,100%);text-align:center}
@@ -73,11 +100,38 @@ h1 span{color:var(--red)}
 <h1><span>●</span> ポケモンワードル</h1>
 <p>答えは5文字のポケモン。10回以内に当てよう</p>
 <p>回答は5文字まで。世代を問わずどのポケモンでもOK</p>
-<p class="q">出題範囲を選んでスタート</p>
+<button class="btn gb" id="vsBtn">👥 対戦モード（2台で通信対戦）</button>
+<p class="q">ひとりで遊ぶ：出題範囲を選んでスタート</p>
 <div class="st" id="introstats"></div>
 <div id="gens"></div>
 </section>
-<div id="dlg" hidden><div class="box"><p>降参して答えを見ますか？</p><p class="sub">この回は負けとして記録されます</p><button class="btn" id="dyes">降参する</button><button class="btn" id="dno">続ける</button></div></div>
+<section id="vs" hidden>
+<header><h1><span>●</span> 対戦モード</h1><div class="r2"><button class="btn" id="vGive" hidden>降参</button><button class="btn" id="vBack">戻る</button></div></header>
+<div id="vLobby">
+<p class="st">同じ部屋番号を入れた2人で対戦できます。新しい対戦は、まだ使っていない部屋番号にしてください</p>
+<input id="vRoom" inputmode="numeric" maxlength="12" placeholder="部屋番号（例：1234）" autocomplete="off">
+<input id="vName" maxlength="10" placeholder="プレイヤー名" autocomplete="off">
+<button class="btn gb" id="vJoin">入室する</button>
+<p class="st" id="vErr"></p>
+</div>
+<div id="vStatus"></div>
+<div id="vSetup" hidden>
+<p class="st">ダイヤモンド・パールまでのポケモンから、相手に当ててもらうお題（5文字）を選びます</p>
+<select id="sGen"></select><select id="sIni"></select><select id="sMon"></select>
+<button class="btn gb" id="sSet" disabled>このお題で決定</button>
+</div>
+<div id="vPlay" hidden>
+<div id="vTurn"></div>
+<div class="vcols">
+<div class="vcol"><div class="vhead" id="vhL"></div><div class="vlist" id="vlL"></div></div>
+<div class="vcol"><div class="vhead" id="vhR"></div><div class="vlist" id="vlR"></div></div>
+</div>
+<div id="vInput"></div>
+<div id="vkb"></div>
+<div id="vOver" hidden><p id="vOverMsg"></p><button class="btn gb" id="vAgain">もう一回（再戦）</button><button class="btn gb" id="vLeave">ロビーへ戻る</button></div>
+</div>
+</section>
+<div id="dlg" hidden><div class="box"><p id="dlgt">降参して答えを見ますか？</p><p class="sub" id="dlgs">この回は負けとして記録されます</p><button class="btn" id="dyes">降参する</button><button class="btn" id="dno">続ける</button></div></div>
 <div id="sheet" hidden><p id="sheetmsg"></p><div class="st" id="sheetstats"></div><button class="btn" id="same">同じ世代でもう一回</button><button class="btn" id="pick">世代を選び直す</button></div>
 <script>
 const G=[
@@ -85,11 +139,11 @@ const G=[
 "チコリータ ベイリーフ メガニウム ヒノアラシ マグマラシ バクフーン アリゲイツ オーダイル ヨルノズク レディアン アリアドス クロバット チョンチー ランターン トゲチック ネイティオ デンリュウ キレイハナ ウソッキー ニョロトノ ヒマナッツ ヤンヤンマ ブラッキー ヤミカラス ヤドキング アンノーン ソーナンス キリンリキ クヌギダマ フォレトス グライガー ハガネール グランブル ハリーセン ヘラクロス マグマッグ マグカルゴ テッポウオ デリバード マンタイン エアームド キングドラ ドンファン カポエラー ムチュール エレキッド ミルタンク ヨーギラス サナギラス バンギラス ポリゴン２ ワニノコ オタチ オオタチ ホーホー レディバ イトマル ピチュー ピィ ププリン トゲピー ネイティ メリープ モココ マリル マリルリ ハネッコ ポポッコ ワタッコ エイパム キマワリ ウパー ヌオー エーフィ ムウマ ノコッチ ブルー ハッサム ツボツボ ニューラ ヒメグマ リングマ ウリムー イノムー サニーゴ オクタン デルビル ヘルガー ゴマゾウ オドシシ ドーブル バルキー ブビィ ハピナス ライコウ エンテイ スイクン ルギア ホウオウ セレビィ ポリゴン２",
 "ジュプトル ジュカイン ワカシャモ バシャーモ ミズゴロウ ヌマクロー ラグラージ ジグザグマ マッスグマ カラサリス アゲハント ドクケイル ハスブレロ ルンパッパ ダーテング オオスバメ ペリッパー サーナイト アメモース キノガッサ ヤルキモノ ケッキング テッカニン バクオング マクノシタ ハリテヤマ エネコロロ ボスゴドラ チャーレム ライボルト バルビート イルミーゼ マルノーム サメハダー ホエルオー ブーピッグ パッチール ナックラー ビブラーバ フライゴン チルタリス ザングース ハブネーク ルナトーン ソルロック ドジョッチ シザリガー ネンドール ユレイドル アーマルド ミロカロス カクレオン カゲボウズ サマヨール トロピウス ユキワラシ オニゴーリ タマザラシ トドグラー トドゼルガ ハンテール サクラビス ジーランス ボーマンダ メタグロス レジロック レジアイス レジスチル ラティアス ラティオス カイオーガ グラードン レックウザ デオキシス キモリ アチャモ ポチエナ グラエナ ケムッソ マユルド ハスボー タネボー コノハナ スバメ キャモメ ラルトス キルリア アメタマ キノココ ナマケロ ツチニン ヌケニン ゴニョニョ ドゴーム ルリリ ノズパス エネコ ヤミラミ クチート ココドラ コドラ アサナン ラクライ プラスル マイナン ロゼリア ゴクリン キバニア ホエルコ ドンメル バクーダ コータス バネブー サボネア ノクタス チルット ナマズン ヘイガニ ヤジロン リリーラ アノプス ヒンバス ポワルン ジュペッタ ヨマワル チリーン アブソル ソーナノ パールル ラブカス タツベイ コモルー ダンバル メタング ジラーチ",
 "ハヤシガメ ドダイトス モウカザル ゴウカザル ポッチャマ ポッタイシ エンペルト ムクバード ムクホーク コロボーシ コロトック レントラー ロズレイド ズガイドス ラムパルド タテトプス トリデプス ミノムッチ ミノマダム ガーメイル ミツハニー ビークイン フローゼル チェリンボ カラナクシ トリトドン エテボース フワライド ミミロップ ムウマージ ドンカラス ニャルマー ブニャット リーシャン スカンプー スカタンク ドーミラー ドータクン ガブリアス ヒポポタス カバルドン ドラピオン グレッグル ドクロッグ マスキッパ ケイコウオ ネオラント ユキカブリ ユキノオー マニューラ ジバコイル ベロベルト ドサイドン モジャンボ エレキブル ブーバーン トゲキッス メガヤンマ リーフィア グレイシア グライオン エルレイド ダイノーズ ヨノワール ユキメノコ エムリット ディアルガ ヒードラン レジギガス ギラティナ クレセリア ダークライ アルセウス ポリゴンＺ ナエトル ヒコザル ムックル ビッパ ビーダル コリンク ルクシオ スボミー パチリス ブイゼル チェリム フワンテ ミミロル ウソハチ マネネ ピンプク ペラップ ミカルゲ フカマル ガバイト ゴンベ リオル ルカリオ スコルピ タマンタ マンムー ロトム ユクシー アグノム パルキア シェイミ マナフィ フィオネ ポリゴンＺ",
-"ビクティニ ツタージャ ジャノビー ジャローダ チャオブー エンブオー ミジュマル フタチマル ダイケンキ ミルホッグ ヨーテリー ハーデリア ムーランド チョロネコ レパルダス ヤナッキー バオッキー ヒヤッキー ムシャーナ ハトーボー ケンホロウ ゼブライカ ギガイアス ココロモリ モグリュー ドリュウズ ドッコラー ドテッコツ ローブシン ガマゲロゲ ハハコモリ ペンドラー エルフーン ドレディア ワルビアル ダルマッカ ヒヒダルマ マラカッチ イシズマイ イワパレス ズルズキン シンボラー デスカーン プロトーガ アバゴーラ アーケオス ヤブクロン ダストダス ゾロアーク チラーミィ チラチーノ ゴチルゼル ランクルス コアルヒー バニプッチ バニリッチ バイバニラ メブキジカ シュバルゴ タマゲタケ モロバレル ブルンゲル ママンボウ デンチュラ テッシード ナットレイ ギギギアル シビシラス シビビール シビルドン ランプラー シャンデラ オノノクス クリムガン コバルオン テラキオン ビリジオン トルネロス ボルトロス ランドロス ケルディオ メロエッタ ゲノセクト アイアント アギルダー ツンベアー クマシュン ウルガモス ポカブ ミネズミ ヤナップ バオップ ヒヤップ ムンナ マメパト シママ ダンゴロ ガントル コロモリ タブンネ ナゲキ ダゲキ クルミル クルマユ フシデ ホイーガ モンメン チュリネ バスラオ メグロコ ワルビル デスマス アーケン ゾロア ゴチム ゴチミル ユニラン ダブラン スワンナ シキジカ エモンガ カブルモ プルリル バチュル ギアル ギギアル リグレー オーベム ヒトモシ キバゴ オノンド ズルッグ メラルバ レシラム ゼクロム キュレム",
+"ビクティニ ツタージャ ジャノビー ジャローダ チャオブー エンブオー ミジュマル フタチマル ダイケンキ ミルホッグ ヨーテリー ハーデリア ムーランド チョロネコ レパルダス ヤナッキー バオッキー ヒヤッキー ムシャーナ ハトーボー ケンホロウ ゼブライカ ギガイアス ココロモリ モグリュー ドリュウズ ドッコラー ドテッコツ ローブシン ガマゲロゲ ハハコモリ ペンドラー エルフーン ドレディア ワルビアル ダルマッカ ヒヒダルマ マラカッチ イシズマイ イワパレス ズルズキン シンボラー デスカーン プロトーガ アバゴーラ アーケオス ヤブクロン ダストダス ゾロアーク チラーミィ チラチーノ ゴチルゼル ランクルス コアルヒー バニプッチ バニリッチ バイバニラ メブキジカ シュバルゴ タマゲタケ モロバレル ブルンゲル ママンボウ デンチュラ テッシード ナットレイ ギギギアル シビシラス シビビール シビルドン ランプラー シャンデラ オノノクス クリムガン コバルオン テラキオン ビリジオン トルネロス ボルトロス ランドロス ケルディオ メロエッタ ゲノセクト アイアント アギルダー ツンベアー クマシュン ウルガモス ポカブ ミネズミ ヤナップ バオップ ヒヤップ ムンナ マメパト シママ ダンゴロ ガントル コロモリ タブンネ ナゲキ ダゲキ クルミル クルマユ フシデ ホイーガ モンメン チュリネ バスラオ メグロコ ワルビル デスマス アーケン ゾロア ゴチム ゴチミル ユニラン ダブラン スワンナ シキジカ エモンガ カブルモ プルリル バチュル ギアル ギギアル リグレー オーベム ヒトモシ キバゴ オノンド ズルッグ メラルバ レシラム ゼクロム キュレム オタマロ ガマガル フリージオ チョボマキ マッギョ コジョフー コジョンド ゴビット ゴルーグ コマタナ キリキザン バッフロン ワシボン ウォーグル バルチャイ バルジーナ クイタラン モノズ ジヘッド サザンドラ",
 "ハリマロン ハリボーグ ブリガロン テールナー マフォクシー ゲコガシラ ゲッコウガ ヒノヤコマ ファイアロー コフキムシ コフーライ カエンジシ フラエッテ メェークル ゴーゴート ヤンチャム トリミアン ニャスパー ニダンギル ギルガルド フレフワン ペロッパフ ペロリーム マーイーカ カラマネロ ガメノデス ドラミドロ ウデッポウ ブロスター エリキテル エレザード ガチゴラス アマルルガ ニンフィア ルチャブル ヌメルゴン クレッフィ オーロット バケッチャ パンプジン カチコール クレベース オンバット オンバーン ゼルネアス イベルタル ディアンシー ボルケニオン フォッコ ケロマツ ホルビー ホルード ヤヤコマ シシコ ビビヨン フラベベ フラージェス ゴロンダ ヒトツキ シュシュプ カメテテ クズモー チゴラス アマルス デデンネ メレシー ヌメラ ヌメイル ボクレー ジガルデ フーパ ニャオニクス",
 "フクスロー ジュナイパー ニャヒート ガオガエン オシャマリ アシレーヌ ケララッパ ドデカバシ ヤングース デカグース アゴジムシ デンヂムシ クワガノン マケンカニ ケケンカニ オドリドリ アブリボン ルガルガン ドヒドイデ ドロバンコ バンバドロ ラランテス マシェード ヤトウモリ エンニュート ヌイコグマ キテルグマ アママイコ アマージョ キュワワー コソクムシ グソクムシャ シロデスナ ナマコブシ シルヴァディ ネッコアラ バクガメス トゲデマル ミミッキュ ハギギシリ ジジーロン ジャランゴ ジャラランガ ソルガレオ ルナアーラ ウツロイド フェローチェ デンジュモク テッカグヤ カミツルギ アクジキング ネクロズマ マーシャドー アーゴヨン ツンデツンデ ズガドーン モクロー ニャビー アシマリ ツツケラ アブリー イワンコ ヨワシ ヒドイデ シズクモ オニシズクモ カリキリ ネマシュ アマカジ ヤレユータン ナゲツケサル スナバァ タイプ：ヌル メテノ ダダリン ジャラコ カプ・コケコ カプ・テテフ カプ・ブルル カプ・レヒレ マギアナ マッシブーン ベベノム ゼラオラ メルタン メルメタル コスモッグ コスモウム",
-"バチンキー ラビフット エースバーン ジメレオン インテレオン ホシガリス ヨクバリス アオガラス アーマーガア サッチムシ レドームシ ワタシラガ カジリガメ トロッゴン カジッチュ タルップル サダイジャ サシカマス ポットデス ブリムオン オーロンゲ バリコオル デスバーン マホイップ タイレーツ バチンウニ コオリッポ イエッサン ダイオウドウ ウーラオス ザマゼンタ ドラメシヤ ドラパルト レジエレキ レジドラゴ ブリザポス レイスポス イダイトウ ハリーマン オトスパス パルスワン マルヤクデ サルノリ ゴリランダー ヒバニー メッソン ココガラ イオルブ クスネ フォクスライ ヒメンカ ウールー バイウールー カムカメ タンドン セキタンザン アップリュー ウッウ カマスジョー エレズン ストリンダー ヤバチャ ミブリム テブリム ベロバー ギモー タチフサグマ ニャイキング マホミル ユキハミ モスノウ イシヘンジン モルペコ ゾウドウ ダクマ ムゲンダイナ ザシアン ザルード アヤシシ バサギリ ガチグマ オオニューラ バドレックス ドロンチ ワンパチ ネギガナイト ジュラルドン ウオノラゴン ウオチルドン ヤクデ",
-"ニャローテ マスカーニャ アチゲータ ウェルカモ パフュートン ワナイダー マメバッタ パーモット パピモッチ オリーニョ オリーヴァ イキリンコ カラミンゴ アルクジラ ハルクジラ ミガルーサ シャリタツ コノヨザル リククラゲ カプサイジ カヌチャン ウミディグダ オトシドリ ナミイルカ イルカマン モトトカゲ キラフロル ハカドッグ ヤバソチャ ドドゲザン イダイナキバ コライドン ミライドン テラパゴス モモワロウ オーガポン チオンジェン パオジアン ハラバリー タギングル ノノクラゲ コレクレー サーフゴー ニャオハ ホゲータ クワッス ウェーニバル ラウドボーン グルトン タマンチュラ エクスレッグ パモ パモット ワッカネズミ イッカネズミ バウッツェル ミニーブ コジオ ジオヅム キョジオーン ヘイラッシャ ドオー ガケガニ スコヴィラン シガロコ ベラカス ヒラヒナ クエスパトラ ナカヌチャン デカヌチャン ウミトリオ ブロロン ブロロローム ミミズズ キラーメ ボチ アラブルタケ ハバタクカミ チヲハウハネ スナノケガワ テツノワダチ テツノツツミ テツノカイナ テツノコウベ テツノドクガ テツノイバラ テツノブジン サケブシッポ ウネルミナモ トドロクツキ ウガツホムラ タケルライコ イイネイヌ マシマシラ キチキギス ディンルー イーユイ グレンアルマ ソウブレイズ ズピカ タイカイデン カイデン オラチフ マフィティフ シルシュルー アノクサ アノホラグサ セグレイブ テツノカシラ テツノイサハ ブリジュラス"
+"バチンキー ラビフット エースバーン ジメレオン インテレオン ホシガリス ヨクバリス アオガラス アーマーガア サッチムシ レドームシ ワタシラガ カジリガメ トロッゴン カジッチュ タルップル サダイジャ サシカマス ポットデス ブリムオン オーロンゲ バリコオル デスバーン マホイップ タイレーツ バチンウニ コオリッポ イエッサン ダイオウドウ ウーラオス ザマゼンタ ドラメシヤ ドラパルト レジエレキ レジドラゴ ブリザポス レイスポス イダイトウ ハリーマン オトスパス パルスワン マルヤクデ サルノリ ゴリランダー ヒバニー メッソン ココガラ イオルブ クスネ フォクスライ ヒメンカ ウールー バイウールー カムカメ タンドン セキタンザン アップリュー ウッウ カマスジョー エレズン ストリンダー ヤバチャ ミブリム テブリム ベロバー ギモー タチフサグマ ニャイキング マホミル ユキハミ モスノウ イシヘンジン モルペコ ゾウドウ ダクマ ムゲンダイナ ザシアン ザルード アヤシシ バサギリ ガチグマ オオニューラ バドレックス ドロンチ ワンパチ ネギガナイト ジュラルドン ウオノラゴン ウオチルドン ヤクデ スナヘビ タタッコ サニゴーン パッチラゴン パッチルドン ラブトロス",
+"ニャローテ マスカーニャ アチゲータ ウェルカモ パフュートン ワナイダー マメバッタ パーモット パピモッチ オリーニョ オリーヴァ イキリンコ カラミンゴ アルクジラ ハルクジラ ミガルーサ シャリタツ コノヨザル リククラゲ カプサイジ カヌチャン ウミディグダ オトシドリ ナミイルカ イルカマン モトトカゲ キラフロル ハカドッグ ヤバソチャ ドドゲザン イダイナキバ コライドン ミライドン テラパゴス モモワロウ オーガポン チオンジェン パオジアン ハラバリー タギングル ノノクラゲ コレクレー サーフゴー ニャオハ ホゲータ クワッス ウェーニバル ラウドボーン グルトン タマンチュラ エクスレッグ パモ パモット ワッカネズミ イッカネズミ バウッツェル ミニーブ コジオ ジオヅム キョジオーン ヘイラッシャ ドオー ガケガニ スコヴィラン シガロコ ベラカス ヒラヒナ クエスパトラ ナカヌチャン デカヌチャン ウミトリオ ブロロン ブロロローム ミミズズ キラーメ ボチ アラブルタケ ハバタクカミ チヲハウハネ スナノケガワ テツノワダチ テツノツツミ テツノカイナ テツノコウベ テツノドクガ テツノイバラ テツノブジン サケブシッポ ウネルミナモ トドロクツキ ウガツホムラ タケルライコ イイネイヌ マシマシラ キチキギス ディンルー イーユイ グレンアルマ ソウブレイズ ズピカ タイカイデン カイデン オラチフ マフィティフ シルシュルー アノクサ アノホラグサ セグレイブ テツノカシラ テツノイサハ ブリジュラス カルボウ リキキリン ノココッチ セビエ セゴール カミッチュ チャデス カミツオロチ テツノイワオ"
 ].map(s=>[...new Set(s.split(" "))]);
 const ALL=new Set(G.flat().filter(w=>[...w].length<=5));
 const MAXLEN=5;
@@ -105,7 +159,7 @@ let level=9;
 const gens=$("gens"),intro=$("intro"),game=$("game"),sheet=$("sheet");
 LBL.forEach((t,i)=>{const b=document.createElement("button");b.className="btn gb";b.textContent=t;b.onclick=()=>{level=i+1;start()};gens.appendChild(b)});
 const TN={N:"ノーマル",F:"ほのお",W:"みず",E:"でんき",G:"くさ",I:"こおり",C:"かくとう",P:"どく",D:"じめん",L:"ひこう",Y:"エスパー",B:"むし",R:"いわ",H:"ゴースト",O:"ドラゴン",K:"あく",S:"はがね",A:"フェアリー"};
-const TY={};"トランセル:B イイネイヌ:PC ウインディ:F ウミトリオ:W キチキギス:PA キュウコン:F クサイハナ:GP コスモウム:Y コスモッグ:Y ゴニョニョ:N シュシュプ:A ジュペッタ:H セグレイブ:OI ディンルー:KD ニドクイン:PD ピカチュウ:E マシマシラ:PY ミュウツー:Y メルメタル:S ライチュウ:E フシギダネ:GP フシギソウ:GP フシギバナ:GP リザードン:FL カメックス:W キャタピー:B バタフリー:BL アーボック:P サンドパン:D ニドリーナ:P ニドリーノ:P ニドキング:PD ゴルバット:PL ナゾノクサ:GP ラフレシア:GP パラセクト:BG モルフォン:BP ダグトリオ:D ペルシアン:N ゴルダック:W オコリザル:C ニョロボン:WC ユンゲラー:Y フーディン:Y ワンリキー:C ゴーリキー:C カイリキー:C マダツボミ:GP ウツボット:GP メノクラゲ:WP ドククラゲ:WP イシツブテ:RD ゴローニャ:RD ギャロップ:F レアコイル:ES ドードリオ:NL ベトベター:P ベトベトン:P シェルダー:W パルシェン:WI スリーパー:Y キングラー:W ビリリダマ:E マルマイン:E サワムラー:C エビワラー:C ベロリンガ:N マタドガス:P サイホーン:DR モンジャラ:G トサキント:W アズマオウ:W ヒトデマン:W スターミー:WY バリヤード:YA ストライク:BL ルージュラ:IY ケンタロス:N コイキング:W ギャラドス:WL シャワーズ:W サンダース:E ブースター:F オムナイト:RW オムスター:RW カブトプス:RW フリーザー:IL ファイヤー:FL ミニリュウ:O ハクリュー:O カイリュー:OL ニドラン♂:P ニドラン♀:P ピジョット:NL オニスズメ:NL オニドリル:NL チコリータ:G ベイリーフ:G メガニウム:G ヒノアラシ:F マグマラシ:F バクフーン:F アリゲイツ:W オーダイル:W ヨルノズク:NL レディアン:BL アリアドス:BP クロバット:PL チョンチー:WE ランターン:WE トゲチック:AL ネイティオ:YL デンリュウ:E キレイハナ:G ウソッキー:R ニョロトノ:W ヒマナッツ:G ヤンヤンマ:BL ブラッキー:K ヤミカラス:KL ヤドキング:WY アンノーン:Y ソーナンス:Y キリンリキ:NY クヌギダマ:B フォレトス:BS グライガー:DL ハガネール:SD グランブル:A ハリーセン:WP ヘラクロス:BC マグマッグ:F マグカルゴ:FR テッポウオ:W デリバード:IL マンタイン:WL エアームド:SL キングドラ:WO ドンファン:D カポエラー:C ムチュール:IY エレキッド:E ミルタンク:N ヨーギラス:RD サナギラス:RD バンギラス:RK ポリゴン２:N ジュプトル:G ジュカイン:G ワカシャモ:FC バシャーモ:FC ミズゴロウ:W ヌマクロー:WD ラグラージ:WD ジグザグマ:N マッスグマ:N カラサリス:B アゲハント:BL ドクケイル:BP ハスブレロ:WG ルンパッパ:WG ダーテング:GK オオスバメ:NL ペリッパー:WL サーナイト:YA アメモース:BL キノガッサ:GC ヤルキモノ:N ケッキング:N テッカニン:BL バクオング:N マクノシタ:C ハリテヤマ:C エネコロロ:N ボスゴドラ:SR チャーレム:CY ライボルト:E バルビート:B イルミーゼ:B マルノーム:P サメハダー:WK ホエルオー:W ブーピッグ:Y パッチール:N ナックラー:D ビブラーバ:DO フライゴン:DO チルタリス:OL ザングース:N ハブネーク:P ルナトーン:RY ソルロック:RY ドジョッチ:WD シザリガー:WK ネンドール:DY ユレイドル:RG アーマルド:RB ミロカロス:W カクレオン:N カゲボウズ:H サマヨール:H トロピウス:GL ユキワラシ:I オニゴーリ:I タマザラシ:IW トドグラー:IW トドゼルガ:IW ハンテール:W サクラビス:W ジーランス:WR ボーマンダ:OL メタグロス:SY レジロック:R レジアイス:I レジスチル:S ラティアス:OY ラティオス:OY カイオーガ:W グラードン:D レックウザ:OL デオキシス:Y ハヤシガメ:G ドダイトス:GD モウカザル:FC ゴウカザル:FC ポッチャマ:W ポッタイシ:W エンペルト:WS ムクバード:NL ムクホーク:NL コロボーシ:B コロトック:B レントラー:E ロズレイド:GP ズガイドス:R ラムパルド:R タテトプス:R トリデプス:RS ミノムッチ:B ミノマダム:BG ガーメイル:BL ミツハニー:BL ビークイン:BL フローゼル:W チェリンボ:G カラナクシ:W トリトドン:WD エテボース:N フワライド:HL ミミロップ:N ムウマージ:H ドンカラス:KL ニャルマー:N ブニャット:N リーシャン:Y スカンプー:PK スカタンク:PK ドーミラー:SY ドータクン:SY ガブリアス:OD ヒポポタス:D カバルドン:D ドラピオン:PK グレッグル:PC ドクロッグ:PC マスキッパ:G ケイコウオ:W ネオラント:W ユキカブリ:GI ユキノオー:GI マニューラ:KI ジバコイル:ES ベロベルト:N ドサイドン:DR モジャンボ:G エレキブル:E ブーバーン:F トゲキッス:AL メガヤンマ:BL リーフィア:G グレイシア:I グライオン:DL エルレイド:YC ダイノーズ:RS ヨノワール:H ユキメノコ:IH エムリット:Y ディアルガ:SO ヒードラン:FS レジギガス:N ギラティナ:HO クレセリア:Y ダークライ:K アルセウス:N ポリゴンＺ:N ビクティニ:YF ツタージャ:G ジャノビー:G ジャローダ:G チャオブー:F エンブオー:FC ミジュマル:W フタチマル:W ダイケンキ:W ミルホッグ:N ヨーテリー:N ハーデリア:N ムーランド:N チョロネコ:N レパルダス:K ヤナッキー:G バオッキー:F ヒヤッキー:W ムシャーナ:Y ハトーボー:NL ケンホロウ:NL ゼブライカ:E ギガイアス:R ココロモリ:YL モグリュー:D ドリュウズ:DS ドッコラー:C ドテッコツ:C ローブシン:C ガマゲロゲ:WD ハハコモリ:B ペンドラー:BP エルフーン:GA ドレディア:G ワルビアル:DK ダルマッカ:F ヒヒダルマ:F マラカッチ:GC イシズマイ:BR イワパレス:BR ズルズキン:KC シンボラー:YL デスカーン:H プロトーガ:WR アバゴーラ:WR アーケオス:RL ヤブクロン:P ダストダス:P ゾロアーク:K チラーミィ:N チラチーノ:N ゴチルゼル:Y ランクルス:Y コアルヒー:WL バニプッチ:I バニリッチ:I バイバニラ:I メブキジカ:NG シュバルゴ:BS タマゲタケ:G モロバレル:GP ブルンゲル:WH ママンボウ:W デンチュラ:BE テッシード:GS ナットレイ:GS ギギギアル:S シビシラス:E シビビール:E シビルドン:E ランプラー:HF シャンデラ:HF オノノクス:O クリムガン:O コバルオン:SC テラキオン:RC ビリジオン:GC トルネロス:L ボルトロス:EL ランドロス:DL ケルディオ:WC メロエッタ:NY ゲノセクト:BS アイアント:BS アギルダー:B ツンベアー:I クマシュン:I ウルガモス:BF ハリマロン:G ハリボーグ:G ブリガロン:GC テールナー:F マフォクシー:FY ゲコガシラ:W ゲッコウガ:WK ヒノヤコマ:NL ファイアロー:FL コフキムシ:B コフーライ:B カエンジシ:FN フラエッテ:A メェークル:N ゴーゴート:G ヤンチャム:C トリミアン:N ニャスパー:Y ニダンギル:SH ギルガルド:SH フレフワン:A ペロッパフ:A ペロリーム:A マーイーカ:KY カラマネロ:KY ガメノデス:RW ドラミドロ:PO ウデッポウ:W ブロスター:W エリキテル:EN エレザード:EN ガチゴラス:RO アマルルガ:RI ニンフィア:A ルチャブル:CL ヌメルゴン:O クレッフィ:SA オーロット:HG バケッチャ:HG パンプジン:HG カチコール:I クレベース:I オンバット:LO オンバーン:LO ゼルネアス:A イベルタル:KL ディアンシー:RA ボルケニオン:FW フクスロー:GL ジュナイパー:GH ニャヒート:F ガオガエン:FK オシャマリ:W アシレーヌ:WA ケララッパ:NL ドデカバシ:NL ヤングース:N デカグース:N アゴジムシ:KB デンヂムシ:BE クワガノン:BE マケンカニ:C ケケンカニ:CI オドリドリ:FL アブリボン:BA ルガルガン:R ドヒドイデ:PW ドロバンコ:D バンバドロ:D ラランテス:G マシェード:GA ヤトウモリ:PF エンニュート:PF ヌイコグマ:NC キテルグマ:NC アママイコ:G アマージョ:G キュワワー:A コソクムシ:BW グソクムシャ:BW シロデスナ:HD ナマコブシ:W シルヴァディ:N ネッコアラ:N バクガメス:FO トゲデマル:ES ミミッキュ:HA ハギギシリ:W ジジーロン:NO ジャランゴ:O ジャラランガ:OC ソルガレオ:YS ルナアーラ:YH ウツロイド:PR フェローチェ:BC デンジュモク:E テッカグヤ:SL カミツルギ:SL アクジキング:KO ネクロズマ:Y マーシャドー:CH アーゴヨン:PO ツンデツンデ:RS ズガドーン:FP バチンキー:G ラビフット:F エースバーン:F ジメレオン:W インテレオン:W ホシガリス:N ヨクバリス:N アオガラス:L アーマーガア:LS サッチムシ:B レドームシ:BE ワタシラガ:G カジリガメ:WR トロッゴン:R カジッチュ:GO タルップル:GO サダイジャ:D サシカマス:W ポットデス:H ブリムオン:YA オーロンゲ:KA バリコオル:IY デスバーン:DH マホイップ:A タイレーツ:C バチンウニ:E コオリッポ:I イエッサン:Y ダイオウドウ:S ウーラオス:CK ザマゼンタ:C ドラメシヤ:OH ドラパルト:OH レジエレキ:E レジドラゴ:O ブリザポス:I レイスポス:H イダイトウ:WH ハリーマン:CP オトスパス:KP パルスワン:E マルヤクデ:FB ニャローテ:G マスカーニャ:GK アチゲータ:F ウェルカモ:W パフュートン:N ワナイダー:B マメバッタ:B パーモット:EC パピモッチ:A オリーニョ:GN オリーヴァ:GN イキリンコ:NL カラミンゴ:LC アルクジラ:I ハルクジラ:I ミガルーサ:WY シャリタツ:OW コノヨザル:CH リククラゲ:GH カプサイジ:G カヌチャン:AS ウミディグダ:W オトシドリ:LK ナミイルカ:W イルカマン:W モトトカゲ:ON キラフロル:RP ハカドッグ:H ヤバソチャ:GH ドドゲザン:KS イダイナキバ:DC コライドン:CO ミライドン:EO テラパゴス:N モモワロウ:PH オーガポン:G チオンジェン:KG パオジアン:KI ハラバリー:E タギングル:E ノノクラゲ:GH コレクレー:H サーフゴー:SH".split(" ").forEach(e=>{const [n,t]=e.split(":");TY[n]=t});
+const TY={};"トランセル:B イイネイヌ:PC ウインディ:F ウミトリオ:W キチキギス:PA キュウコン:F クサイハナ:GP コスモウム:Y コスモッグ:Y ゴニョニョ:N シュシュプ:A ジュペッタ:H セグレイブ:OI ディンルー:KD ニドクイン:PD ピカチュウ:E マシマシラ:PY ミュウツー:Y メルメタル:S ライチュウ:E フシギダネ:GP フシギソウ:GP フシギバナ:GP リザードン:FL カメックス:W キャタピー:B バタフリー:BL アーボック:P サンドパン:D ニドリーナ:P ニドリーノ:P ニドキング:PD ゴルバット:PL ナゾノクサ:GP ラフレシア:GP パラセクト:BG モルフォン:BP ダグトリオ:D ペルシアン:N ゴルダック:W オコリザル:C ニョロボン:WC ユンゲラー:Y フーディン:Y ワンリキー:C ゴーリキー:C カイリキー:C マダツボミ:GP ウツボット:GP メノクラゲ:WP ドククラゲ:WP イシツブテ:RD ゴローニャ:RD ギャロップ:F レアコイル:ES ドードリオ:NL ベトベター:P ベトベトン:P シェルダー:W パルシェン:WI スリーパー:Y キングラー:W ビリリダマ:E マルマイン:E サワムラー:C エビワラー:C ベロリンガ:N マタドガス:P サイホーン:DR モンジャラ:G トサキント:W アズマオウ:W ヒトデマン:W スターミー:WY バリヤード:YA ストライク:BL ルージュラ:IY ケンタロス:N コイキング:W ギャラドス:WL シャワーズ:W サンダース:E ブースター:F オムナイト:RW オムスター:RW カブトプス:RW フリーザー:IL ファイヤー:FL ミニリュウ:O ハクリュー:O カイリュー:OL ニドラン♂:P ニドラン♀:P ピジョット:NL オニスズメ:NL オニドリル:NL チコリータ:G ベイリーフ:G メガニウム:G ヒノアラシ:F マグマラシ:F バクフーン:F アリゲイツ:W オーダイル:W ヨルノズク:NL レディアン:BL アリアドス:BP クロバット:PL チョンチー:WE ランターン:WE トゲチック:AL ネイティオ:YL デンリュウ:E キレイハナ:G ウソッキー:R ニョロトノ:W ヒマナッツ:G ヤンヤンマ:BL ブラッキー:K ヤミカラス:KL ヤドキング:WY アンノーン:Y ソーナンス:Y キリンリキ:NY クヌギダマ:B フォレトス:BS グライガー:DL ハガネール:SD グランブル:A ハリーセン:WP ヘラクロス:BC マグマッグ:F マグカルゴ:FR テッポウオ:W デリバード:IL マンタイン:WL エアームド:SL キングドラ:WO ドンファン:D カポエラー:C ムチュール:IY エレキッド:E ミルタンク:N ヨーギラス:RD サナギラス:RD バンギラス:RK ポリゴン２:N ジュプトル:G ジュカイン:G ワカシャモ:FC バシャーモ:FC ミズゴロウ:W ヌマクロー:WD ラグラージ:WD ジグザグマ:N マッスグマ:N カラサリス:B アゲハント:BL ドクケイル:BP ハスブレロ:WG ルンパッパ:WG ダーテング:GK オオスバメ:NL ペリッパー:WL サーナイト:YA アメモース:BL キノガッサ:GC ヤルキモノ:N ケッキング:N テッカニン:BL バクオング:N マクノシタ:C ハリテヤマ:C エネコロロ:N ボスゴドラ:SR チャーレム:CY ライボルト:E バルビート:B イルミーゼ:B マルノーム:P サメハダー:WK ホエルオー:W ブーピッグ:Y パッチール:N ナックラー:D ビブラーバ:DO フライゴン:DO チルタリス:OL ザングース:N ハブネーク:P ルナトーン:RY ソルロック:RY ドジョッチ:WD シザリガー:WK ネンドール:DY ユレイドル:RG アーマルド:RB ミロカロス:W カクレオン:N カゲボウズ:H サマヨール:H トロピウス:GL ユキワラシ:I オニゴーリ:I タマザラシ:IW トドグラー:IW トドゼルガ:IW ハンテール:W サクラビス:W ジーランス:WR ボーマンダ:OL メタグロス:SY レジロック:R レジアイス:I レジスチル:S ラティアス:OY ラティオス:OY カイオーガ:W グラードン:D レックウザ:OL デオキシス:Y ハヤシガメ:G ドダイトス:GD モウカザル:FC ゴウカザル:FC ポッチャマ:W ポッタイシ:W エンペルト:WS ムクバード:NL ムクホーク:NL コロボーシ:B コロトック:B レントラー:E ロズレイド:GP ズガイドス:R ラムパルド:R タテトプス:RS トリデプス:RS ミノムッチ:B ミノマダム:BG ガーメイル:BL ミツハニー:BL ビークイン:BL フローゼル:W チェリンボ:G カラナクシ:W トリトドン:WD エテボース:N フワライド:HL ミミロップ:N ムウマージ:H ドンカラス:KL ニャルマー:N ブニャット:N リーシャン:Y スカンプー:PK スカタンク:PK ドーミラー:SY ドータクン:SY ガブリアス:OD ヒポポタス:D カバルドン:D ドラピオン:PK グレッグル:PC ドクロッグ:PC マスキッパ:G ケイコウオ:W ネオラント:W ユキカブリ:GI ユキノオー:GI マニューラ:KI ジバコイル:ES ベロベルト:N ドサイドン:DR モジャンボ:G エレキブル:E ブーバーン:F トゲキッス:AL メガヤンマ:BL リーフィア:G グレイシア:I グライオン:DL エルレイド:YC ダイノーズ:RS ヨノワール:H ユキメノコ:IH エムリット:Y ディアルガ:SO ヒードラン:FS レジギガス:N ギラティナ:HO クレセリア:Y ダークライ:K アルセウス:N ポリゴンＺ:N ビクティニ:YF ツタージャ:G ジャノビー:G ジャローダ:G チャオブー:FC エンブオー:FC ミジュマル:W フタチマル:W ダイケンキ:W ミルホッグ:N ヨーテリー:N ハーデリア:N ムーランド:N チョロネコ:K レパルダス:K ヤナッキー:G バオッキー:F ヒヤッキー:W ムシャーナ:Y ハトーボー:NL ケンホロウ:NL ゼブライカ:E ギガイアス:R ココロモリ:YL モグリュー:D ドリュウズ:DS ドッコラー:C ドテッコツ:C ローブシン:C ガマゲロゲ:WD ハハコモリ:BG ペンドラー:BP エルフーン:GA ドレディア:G ワルビアル:DK ダルマッカ:F ヒヒダルマ:F マラカッチ:G イシズマイ:BR イワパレス:BR ズルズキン:KC シンボラー:YL デスカーン:H プロトーガ:WR アバゴーラ:WR アーケオス:RL ヤブクロン:P ダストダス:P ゾロアーク:K チラーミィ:N チラチーノ:N ゴチルゼル:Y ランクルス:Y コアルヒー:WL バニプッチ:I バニリッチ:I バイバニラ:I メブキジカ:NG シュバルゴ:BS タマゲタケ:GP モロバレル:GP ブルンゲル:WH ママンボウ:W デンチュラ:BE テッシード:GS ナットレイ:GS ギギギアル:S シビシラス:E シビビール:E シビルドン:E ランプラー:HF シャンデラ:HF オノノクス:O クリムガン:O コバルオン:SC テラキオン:RC ビリジオン:GC トルネロス:L ボルトロス:EL ランドロス:DL ケルディオ:WC メロエッタ:NY ゲノセクト:BS アイアント:BS アギルダー:B ツンベアー:I クマシュン:I ウルガモス:BF ハリマロン:G ハリボーグ:G ブリガロン:GC テールナー:F マフォクシー:FY ゲコガシラ:W ゲッコウガ:WK ヒノヤコマ:FL ファイアロー:FL コフキムシ:B コフーライ:B カエンジシ:FN フラエッテ:A メェークル:N ゴーゴート:G ヤンチャム:C トリミアン:N ニャスパー:Y ニダンギル:SH ギルガルド:SH フレフワン:A ペロッパフ:A ペロリーム:A マーイーカ:KY カラマネロ:KY ガメノデス:RW ドラミドロ:PO ウデッポウ:W ブロスター:W エリキテル:EN エレザード:EN ガチゴラス:RO アマルルガ:RI ニンフィア:A ルチャブル:CL ヌメルゴン:O クレッフィ:SA オーロット:HG バケッチャ:HG パンプジン:HG カチコール:I クレベース:I オンバット:LO オンバーン:LO ゼルネアス:A イベルタル:KL ディアンシー:RA ボルケニオン:FW フクスロー:GL ジュナイパー:GH ニャヒート:F ガオガエン:FK オシャマリ:W アシレーヌ:WA ケララッパ:NL ドデカバシ:NL ヤングース:N デカグース:N アゴジムシ:B デンヂムシ:BE クワガノン:BE マケンカニ:C ケケンカニ:CI オドリドリ:FL アブリボン:BA ルガルガン:R ドヒドイデ:PW ドロバンコ:D バンバドロ:D ラランテス:G マシェード:GA ヤトウモリ:PF エンニュート:PF ヌイコグマ:NC キテルグマ:NC アママイコ:G アマージョ:G キュワワー:A コソクムシ:BW グソクムシャ:BW シロデスナ:HD ナマコブシ:W シルヴァディ:N ネッコアラ:N バクガメス:FO トゲデマル:ES ミミッキュ:HA ハギギシリ:WY ジジーロン:NO ジャランゴ:OC ジャラランガ:OC ソルガレオ:YS ルナアーラ:YH ウツロイド:RP フェローチェ:BC デンジュモク:E テッカグヤ:GS カミツルギ:GS アクジキング:KO ネクロズマ:Y マーシャドー:CH アーゴヨン:PO ツンデツンデ:RS ズガドーン:FH バチンキー:G ラビフット:F エースバーン:F ジメレオン:W インテレオン:W ホシガリス:N ヨクバリス:N アオガラス:L アーマーガア:LS サッチムシ:B レドームシ:BY ワタシラガ:G カジリガメ:WR トロッゴン:RF カジッチュ:GO タルップル:GO サダイジャ:D サシカマス:W ポットデス:H ブリムオン:YA オーロンゲ:KA バリコオル:IY デスバーン:DH マホイップ:A タイレーツ:C バチンウニ:E コオリッポ:I イエッサン:YN ダイオウドウ:S ウーラオス:CK ザマゼンタ:C ドラメシヤ:OH ドラパルト:OH レジエレキ:E レジドラゴ:O ブリザポス:I レイスポス:H イダイトウ:WH ハリーマン:KP オトスパス:C パルスワン:E マルヤクデ:FB ニャローテ:G マスカーニャ:GK アチゲータ:F ウェルカモ:W パフュートン:N ワナイダー:B マメバッタ:B パーモット:EC パピモッチ:A オリーニョ:GN オリーヴァ:GN イキリンコ:NL カラミンゴ:LC アルクジラ:I ハルクジラ:I ミガルーサ:WY シャリタツ:OW コノヨザル:CH リククラゲ:DG カプサイジ:G カヌチャン:AS ウミディグダ:W オトシドリ:LK ナミイルカ:W イルカマン:W モトトカゲ:ON キラフロル:RP ハカドッグ:H ヤバソチャ:GH ドドゲザン:KS イダイナキバ:DC コライドン:CO ミライドン:EO テラパゴス:N モモワロウ:PH オーガポン:G チオンジェン:KG パオジアン:KI ハラバリー:E タギングル:PN ノノクラゲ:DG コレクレー:H サーフゴー:SH フリージオ:I チョボマキ:B コジョンド:C キリキザン:KS ウォーグル:NL バルジーナ:KL クイタラン:F サザンドラ:KO サニゴーン:H ラブトロス:AL リキキリン:NY ノココッチ:N カミッチュ:GO チャデス:GH コジョフー:C バッフロン:N バルチャイ:KL".split(" ").forEach(e=>{const [n,t]=e.split(":");TY[n]=t});
 let hg=false,ht=false;
 function showHints(){
   const w=ans.join(""),g=G.findIndex(a=>a.includes(w))+1,t=TY[w];
@@ -133,7 +187,7 @@ function record(win){
   stats.played++;
   if(win){stats.wins++;stats.streak++;stats.max=Math.max(stats.max,stats.streak)}else stats.streak=0;
 }
-function showStart(){sheet.hidden=true;game.hidden=true;intro.hidden=false;$("introstats").textContent=statsLine()}
+function showStart(){sheet.hidden=true;game.hidden=true;intro.hidden=false;vsClose();$("vs").hidden=true;$("introstats").textContent=statsLine()}
 function resume(){
   const d=load().game;
   try{
@@ -157,26 +211,29 @@ const BLK1=["アイウエオ","カキクケコ","サシスセソ","タチツテ�
 const BLK2=["ガギグゲゴ","ザジズゼゾ","ダヂヅデド","バビブベボ","パピプペポ","ァィゥェォ","ャュョッヴ","ー♂♀２Ｚ","・：___"];
 const LAID=new Set(BLK1.concat(BLK2).join(""));
 const REST=[...present].filter(c=>!LAID.has(c)).join("");
+function buildKb(el,fn){
+  el.innerHTML="";
+  const mk=ch=>{if(ch==="_"||!present.has(ch))return document.createElement("span");const b=document.createElement("button");b.className="k";b.textContent=ch;b.dataset.k=ch;b.onclick=()=>fn(ch);return b};
+  [BLK1,BLK2].forEach(cols=>{const blk=document.createElement("div");blk.className="blk";
+    cols.forEach(col=>[...col].forEach(ch=>blk.appendChild(mk(ch))));el.appendChild(blk)});
+  if(REST){const o=document.createElement("div");o.className="blk";o.style.cssText="grid-template-rows:40px;grid-auto-flow:row";[...REST].forEach(ch=>o.appendChild(mk(ch)));el.appendChild(o)}
+  const acts=document.createElement("div");acts.className="acts";
+  const d=document.createElement("button");d.className="k w";d.textContent="消す";d.onclick=()=>fn("DEL");acts.appendChild(d);
+  const e=document.createElement("button");e.className="k w";e.textContent="決定";e.onclick=()=>fn("ENT");acts.appendChild(e);el.appendChild(acts);
+}
 function build(){
   grid.innerHTML="";ROWS=[];grid.style.setProperty("--mx",MAXLEN);
   for(let h=0;h<2;h++){const col=document.createElement("div");col.className="col";
     for(let r=0;r<MAX/2;r++){const row=document.createElement("div");row.className="row";
       col.appendChild(row);ROWS.push(row)}
     grid.appendChild(col)}
-  kb.innerHTML="";
-  const mk=ch=>{if(ch==="_"||!present.has(ch))return document.createElement("span");const b=document.createElement("button");b.className="k";b.textContent=ch;b.dataset.k=ch;b.onclick=()=>press(ch);return b};
-  [BLK1,BLK2].forEach(cols=>{const blk=document.createElement("div");blk.className="blk";
-    cols.forEach(col=>[...col].forEach(ch=>blk.appendChild(mk(ch))));kb.appendChild(blk)});
-  if(REST){const o=document.createElement("div");o.className="blk";o.style.cssText="grid-template-rows:40px;grid-auto-flow:row";[...REST].forEach(ch=>o.appendChild(mk(ch)));kb.appendChild(o)}
-  const acts=document.createElement("div");acts.className="acts";
-  const d=document.createElement("button");d.className="k w";d.textContent="消す";d.onclick=()=>press("DEL");acts.appendChild(d);
-  const e=document.createElement("button");e.className="k w";e.textContent="決定";e.onclick=()=>press("ENT");acts.appendChild(e);kb.appendChild(acts);
+  buildKb(kb,press);
 }
 function start(){
   const pool=[...new Set(G.slice(0,level).flat())].filter(w=>[...w].length===5);
   ans=[...pool[Math.floor(Math.random()*pool.length)]];
   guesses=[];cur=[];over=false;keyState={};
-  build();say("");giveup.style.visibility="visible";sheet.hidden=true;intro.hidden=true;game.hidden=false;hg=ht=false;showHints();
+  build();say("");giveup.style.visibility="visible";sheet.hidden=true;intro.hidden=true;game.hidden=false;hg=ht=false;showHints();draw();
 }
 function say(t){msg.textContent=t}
 function draw(){
@@ -189,12 +246,12 @@ function draw(){
       if(w[i]){c.textContent=w[i];c.classList.add(st?st[i]:"f")}
       row.appendChild(c)}
   }
-  document.querySelectorAll(".k[data-k]").forEach(b=>{b.className="k"+(keyState[b.dataset.k]?" "+keyState[b.dataset.k]:"")});
+  document.querySelectorAll("#kb .k[data-k]").forEach(b=>{b.className="k"+(keyState[b.dataset.k]?" "+keyState[b.dataset.k]:"")});
   save();
 }
-function judge(g){
+function judge(g,a=ans){
   const s=Array(g.length).fill("no"),left={};
-  ans.forEach((c,i)=>{if(g[i]===c)s[i]="ok";else left[c]=(left[c]||0)+1});
+  a.forEach((c,i)=>{if(g[i]===c)s[i]="ok";else left[c]=(left[c]||0)+1});
   g.forEach((c,i)=>{if(s[i]!=="ok"&&left[c]>0){s[i]="mid";left[c]--}});
   return s;
 }
@@ -219,10 +276,165 @@ function press(k){
 }
 function shake(){const r=ROWS[guesses.length];r.classList.add("shake");setTimeout(()=>r.classList.remove("shake"),350)}
 const dlg=$("dlg");
-giveup.onclick=()=>{if(!over)dlg.hidden=false};
+let dlgYes=null;
+function askDlg(t,sub,yes,label){$("dlgt").textContent=t;$("dlgs").textContent=sub;$("dyes").textContent=label;dlgYes=yes;dlg.hidden=false}
+giveup.onclick=()=>{if(!over)askDlg("降参して答えを見ますか？","この回は負けとして記録されます",()=>{if(!over)finish("正解は「"+ans.join("")+"」",false)},"降参する")};
 $("dno").onclick=()=>{dlg.hidden=true};
 dlg.onclick=e=>{if(e.target===dlg)dlg.hidden=true};
-$("dyes").onclick=()=>{dlg.hidden=true;if(!over)finish("正解は「"+ans.join("")+"」",false)};
+$("dyes").onclick=()=>{dlg.hidden=true;const f=dlgYes;dlgYes=null;if(f)f()};
+
+/* ===== 対戦モード（ntfy.sh を使った通信） ===== */
+const NTFY="https://ntfy.sh/";
+const T5=new Set(G.slice(0,4).flat().filter(w=>[...w].length===5));
+const GL4=["初代（赤・緑）","第2世代（金・銀）","第3世代（ルビー・サファイア）","第4世代（ダイヤモンド・パール）"];
+let V=null,vnet=null,vcur=[],vseen=new Set(),vconn=false,vwait=-1,vwaitT=0,vsetupRound=-1;
+const vsEl=$("vs");
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function vsOpp(){return V.players.find(p=>p.pid!==V.me)}
+function vsCount(){return Object.values(V.guesses).reduce((a,g)=>a+g.length,0)+V.round*100}
+function vsTurnPid(){const n=Object.values(V.guesses).reduce((a,g)=>a+g.length,0);return V.players[(n+V.round)%2].pid}
+function vsReduce(m){
+  if(!m||typeof m!=="object")return;
+  const P=V.players,pid=m.p;
+  if(m.t==="join"){
+    const nm=String(m.n||"").slice(0,10)||"プレイヤー",f=P.find(x=>x.pid===pid);
+    if(f)f.name=nm;else if(P.length<2)P.push({pid,name:nm});
+    return;
+  }
+  if(!P.some(x=>x.pid===pid))return;
+  if(m.t==="reset"){if(m.r===V.round+1){V.round=m.r;V.topics={};V.guesses={};V.over=null}return}
+  if(m.r!==V.round||V.over)return;
+  if(m.t==="topic"){if(!V.topics[pid]&&T5.has(m.w))V.topics[pid]=m.w;return}
+  const o=P.find(x=>x.pid!==pid);
+  if(!o||!V.topics[pid]||!V.topics[o.pid])return;
+  if(m.t==="giveup"){V.over={winner:o.pid,giveup:true};return}
+  if(m.t==="guess"){
+    if(vsTurnPid()!==pid||typeof m.w!=="string"||!ALL.has(m.w))return;
+    const w=[...m.w],s=judge(w,[...V.topics[o.pid]]);
+    (V.guesses[pid]=V.guesses[pid]||[]).push({w,s});
+    if(m.w===V.topics[o.pid])V.over={winner:pid};
+  }
+}
+function vsSend(m){
+  if(!V||!vnet)return;
+  m.p=V.me;
+  fetch(NTFY+vnet.topic,{method:"POST",body:JSON.stringify(m)}).catch(()=>{vconn=false;vsRender()});
+}
+function vsClose(){try{if(vnet&&vnet.es)vnet.es.close()}catch(e){}vnet=null;V=null;vconn=false}
+function vsOpen(){
+  intro.hidden=true;vsEl.hidden=false;
+  ["vStatus","vSetup","vPlay"].forEach(i=>{$(i).hidden=true});$("vStatus").textContent="";$("vGive").hidden=true;$("vLobby").hidden=false;
+  try{const d=JSON.parse(localStorage.getItem("pw-vs")||"{}");if(d.room)$("vRoom").value=d.room;if(d.name)$("vName").value=d.name}catch(e){}
+}
+function vsJoin(){
+  const room=$("vRoom").value.trim().replace(/[^0-9A-Za-z_-]/g,""),name=$("vName").value.trim();
+  if(!room||!name){$("vErr").textContent="部屋番号とプレイヤー名を入力してください";return}
+  try{localStorage.setItem("pw-vs",JSON.stringify({room,name}))}catch(e){}
+  let pid=null;try{pid=sessionStorage.getItem("pw-pid")}catch(e){}
+  if(!pid){pid=Math.random().toString(36).slice(2,8);try{sessionStorage.setItem("pw-pid",pid)}catch(e){}}
+  vsClose();
+  V={room,me:pid,players:[],topics:{},guesses:{},round:0,over:null};
+  vcur=[];vwait=-1;vsetupRound=-1;vseen=new Set();
+  buildKb($("vkb"),vpress);
+  $("vLobby").hidden=true;$("vErr").textContent="";
+  const topic="pokewordle-v1-"+room;
+  const es=new EventSource(NTFY+topic+"/sse?since=all");
+  vnet={topic,es,joined:false};
+  es.onopen=()=>{vconn=true;if(!vnet.joined){vnet.joined=true;vsSend({t:"join",n:name})}vsRender()};
+  es.onmessage=e=>{
+    try{const d=JSON.parse(e.data);if(d.event!=="message"||vseen.has(d.id))return;vseen.add(d.id);vsReduce(JSON.parse(d.message))}catch(_){return}
+    vsRender();
+  };
+  es.onerror=()=>{vconn=false;vsRender()};
+  vsRender();
+}
+const ini=w=>w[0].normalize("NFD")[0];
+function fillSel(sel,ph,items){sel.innerHTML="";const o=el("option","",ph);o.value="";sel.appendChild(o);items.forEach(([v,t])=>{const x=el("option","",t);x.value=v;sel.appendChild(x)})}
+function vsSetupInit(){
+  fillSel($("sGen"),"① 世代を選択",GL4.map((t,i)=>[i+1,t]));
+  fillSel($("sIni"),"② 頭文字を選択",[]);fillSel($("sMon"),"③ ポケモンを選択",[]);$("sSet").disabled=true;
+}
+$("sGen").onchange=()=>{
+  const g=+$("sGen").value;$("sSet").disabled=true;fillSel($("sMon"),"③ ポケモンを選択",[]);
+  const names=g?G[g-1].filter(w=>T5.has(w)):[];
+  const heads=[...new Set(names.map(ini))].sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));
+  fillSel($("sIni"),"② 頭文字を選択",heads.map(c=>[c,c+"（"+names.filter(w=>ini(w)===c).length+"）"]));
+};
+$("sIni").onchange=()=>{
+  const g=+$("sGen").value,c=$("sIni").value;$("sSet").disabled=true;
+  fillSel($("sMon"),"③ ポケモンを選択",c?G[g-1].filter(w=>T5.has(w)&&ini(w)===c).map(w=>[w,w]):[]);
+};
+$("sMon").onchange=()=>{$("sSet").disabled=!$("sMon").value};
+$("sSet").onclick=()=>{
+  const w=$("sMon").value;if(!w||!V)return;
+  $("sSet").disabled=true;vsSend({t:"topic",w,r:V.round});$("vStatus").textContent="お題を送信中…";
+};
+function vsInput(){
+  const b=$("vInput");b.innerHTML="";
+  for(let i=0;i<MAXLEN;i++){const c=el("div","c"+(vcur[i]?" f":""),vcur[i]||"");b.appendChild(c)}
+}
+function vpress(k){
+  if(!V||V.over||V.players.length<2)return;
+  if(k==="DEL"){vcur.pop();vsInput();return}
+  if(k==="ENT"){
+    if(vsTurnPid()!==V.me){$("vTurn").textContent="相手の番です。少し待ってね";return}
+    const w=vcur.join("");if(!w)return;
+    if(!ALL.has(w)){$("vTurn").textContent="リストにないポケモンだよ";return}
+    const n=vsCount();if(vwait===n&&Date.now()-vwaitT<4000)return;
+    vwait=n;vwaitT=Date.now();vsSend({t:"guess",w,r:V.round});vcur=[];vsInput();return;
+  }
+  if(vcur.length<MAXLEN){vcur.push(k);vsInput()}
+}
+function vsHead(box,title,chars,cls,sub){
+  box.innerHTML="";box.appendChild(el("div","",title));
+  const tr=el("div","tr");
+  chars.forEach((c,i)=>{const k=cls(i);tr.appendChild(el("span","t"+(k?" "+k:""),k==="hid"?"？":c))});
+  box.appendChild(tr);box.appendChild(el("div","sub2",sub||""));
+}
+function vsList(box,gs){
+  box.innerHTML="";
+  gs.forEach(g=>{const r=el("div","vr");g.w.forEach((c,i)=>r.appendChild(el("div","c "+g.s[i],c)));box.appendChild(r)});
+  box.scrollTop=box.scrollHeight;
+}
+function vsMarks(gs){const ok={},mid=new Set();gs.forEach(g=>g.w.forEach((c,i)=>{if(g.s[i]==="ok")ok[i]=1;else if(g.s[i]==="mid")mid.add(c)}));return{ok,mid}}
+function vsRender(){
+  if(!V)return;
+  const P=V.players,me=V.me,st=$("vStatus"),pre=vconn?"":"⚠ 通信待ち　";
+  st.hidden=false;$("vSetup").hidden=true;$("vPlay").hidden=true;$("vGive").hidden=true;
+  if(!P.length){st.textContent=pre+"接続中…";return}
+  if(!P.some(x=>x.pid===me)){st.textContent="この部屋は満員です。別の部屋番号で入り直してください";return}
+  if(P.length<2){st.textContent=pre+"部屋 "+V.room+"：相手の入室を待っています（この部屋番号を相手に伝えてください）";return}
+  const o=vsOpp();
+  if(!V.topics[me]){
+    st.textContent=pre+"部屋 "+V.room+"："+o.name+" さんと対戦。お題を決めてください";
+    if(vsetupRound!==V.round){vsetupRound=V.round;vsSetupInit()}
+    $("vSetup").hidden=false;return;
+  }
+  if(!V.topics[o.pid]){st.textContent=pre+"相手のお題の設定を待っています…";return}
+  st.hidden=true;$("vPlay").hidden=false;
+  const mg=V.guesses[me]||[],og=V.guesses[o.pid]||[],ov=V.over,ot=[...V.topics[o.pid]],mt=[...V.topics[me]];
+  const a=vsMarks(mg),b=vsMarks(og),shown=new Set(ot.filter((c,i)=>a.ok[i]));
+  const has=[...a.mid].filter(c=>!shown.has(c));
+  vsHead($("vhL"),o.name+"さんのお題",ot,i=>ov?(a.ok[i]?"ok":""):(a.ok[i]?"ok":"hid"),ov?"":(has.length?"含む："+has.join("・"):"まだ不明"));
+  const known=new Set(b.mid);
+  vsHead($("vhR"),"あなたのお題",mt,i=>b.ok[i]?"ok":(known.has(mt[i])?"mid":""),"相手に当てられた文字が色付き");
+  vsList($("vlL"),mg);vsList($("vlR"),og);
+  $("vOver").hidden=!ov;$("vInput").hidden=!!ov;$("vkb").hidden=!!ov;$("vGive").hidden=!!ov;
+  if(ov){
+    const win=ov.winner===me;
+    $("vOverMsg").textContent=(win?"🎉 あなたの勝ち！":"😢 "+o.name+" さんの勝ち")+(ov.giveup?(win?"（相手が降参）":"（降参）"):"")+"　"+o.name+" さんのお題は「"+ot.join("")+"」";
+    $("vTurn").textContent="";
+  }else{
+    $("vTurn").textContent=vsTurnPid()===me?"▶ あなたの番です":"⏳ "+o.name+" さんの番です";
+    const rank={no:1,mid:2,ok:3},ks={};
+    mg.forEach(g=>g.w.forEach((c,i)=>{if(!ks[c]||rank[g.s[i]]>rank[ks[c]])ks[c]=g.s[i]}));
+    document.querySelectorAll("#vkb .k[data-k]").forEach(x=>{x.className="k"+(ks[x.dataset.k]?" "+ks[x.dataset.k]:"")});
+    vsInput();
+  }
+}
+$("vsBtn").onclick=vsOpen;$("vJoin").onclick=vsJoin;$("vBack").onclick=showStart;$("vLeave").onclick=showStart;
+$("vAgain").onclick=()=>{if(V)vsSend({t:"reset",r:V.round+1})};
+$("vGive").onclick=()=>askDlg("降参しますか？","相手の勝ちになります",()=>{if(V&&!V.over)vsSend({t:"giveup",r:V.round})},"降参する");
 $("same").onclick=start;$("pick").onclick=showStart;
 resume();
 </script>
